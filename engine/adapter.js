@@ -48,7 +48,7 @@ window.BTJumper = {
   },
   pause: () => setPaused(true),
   resume: () => setPaused(false),
-  restart: () => activeSet && launch(activeSet),
+  restart: () => { if (!activeSet || disposed) return false; stopPronunciation(); const ok = startGame(activeSet.pairs, activeSet.language); if (ok) emitState(); return ok; },
   resize, state,
   subscribe(callback) { if (listener) return false; listener = callback; return true; },
   dispose() {
