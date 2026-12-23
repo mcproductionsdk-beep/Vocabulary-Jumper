@@ -42,7 +42,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r -d '' f; do node --check "$f"; done < <(git ls-files -z '*.js' '*.mjs' '*.cjs')
       - name: Run release contract tests
-        run: node --test tests/release.test.mjs
+        run: node --test tests/release.test.mjs tests/restart-regression.test.mjs
       - name: Install pinned browser client
         run: npm install --no-save --no-package-lock playwright-core@1.56.1
       - name: Run isolated browser regression tests
